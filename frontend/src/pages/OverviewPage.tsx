@@ -1,86 +1,59 @@
 import { useEffect, useState } from 'react';
 import {
   ResponsiveContainer,
-  AreaChart,
-  Area,
+  BarChart,
+  Bar,
   XAxis,
   YAxis,
   Tooltip,
   CartesianGrid,
 } from 'recharts';
-import { Package, Clock, AlertTriangle, Flame, ShieldCheck, Ban } from 'lucide-react';
+import { Package, Clock, TrendingUp, ShieldCheck, AlertTriangle, Star } from 'lucide-react';
 import { api } from '../api/client';
-import type { EnvMode } from '../types/foodops';
-import { PrototypeBanner, RiskBadge } from '../components/RiskBadge';
+import { PrototypeBanner } from '../components/RiskBadge';
 
 interface OverviewResponse {
+  project_title: string;
   data_disclosure: string;
   kpis: {
-    total_orders: number;
+    total_raw_orders: number;
+    total_cleaned_orders: number;
     avg_delivery_min: number;
+    median_delivery_min: number;
     avg_prep_min: number;
-    predicted_delays_count: number;
-    predicted_delays_pct: number;
-    dissatisfaction_risk_count: number;
-    dissatisfaction_risk_pct: number;
-    critical_risk_count: number;
-    anomaly_count: number;
-    kitchen_capacity_utilization_pct: number;
-    cancellation_rate_pct: number;
-    cancellation_note: string;
-  };
-  hourly_trend: Array<{
-    hour: string;
-    orders: number;
-    avg_delivery_min: number;
-    avg_prep_min: number;
-    avg_risk_score: number;
-  }>;
-  outlet_performance: Array<{
-    outlet_id: number;
-    code: string;
-    name: string;
-    zone_name: string;
-    city: string;
-    hourly_capacity: number;
-    total_orders: number;
-    avg_delivery_min: number;
-    avg_prep_min: number;
-    avg_rating: number | null;
-    sla_breach_pct: number;
-    critical_orders: number;
-  }>;
-  high_priority_alerts: Array<{
-    order_id: string;
-    outlet_name: string;
-    priority_risk_score: number;
-    risk_category: string;
-    predicted_delivery_min: number;
-    traffic: string;
-    weather: string;
-    recommended_action: string;
-    intervention_status: string;
-  }>;
-  model_health: {
+    best_regressor_name: string;
+    best_regressor_mae: number;
+    best_regressor_rmse: number;
+    best_regressor_r2: number;
     conformal_coverage_pct: number;
     conformal_margin_min: number;
-    queue_pr_auc: number;
+    satisfied_count: number;
+    dissatisfied_count: number;
+    dissatisfaction_rate_pct: number;
+    mean_customer_rating: number;
+    sla_breach_pct: number;
+  };
+  splits: {
+    regression_train: number;
+    regression_calibration: number;
+    regression_test: number;
+    classification_train: number;
+    classification_test: number;
+  };
+  regression_comparison: Array<Record<string, unknown>>;
+  classification_comparison: Array<Record<string, unknown>>;
+  delivery_time_tiers: Array<{ tier: string; orders: number; avg_rating: number }>;
+  global_shap: {
+    delivery_time_drivers: Array<{ label: string; mean_abs_shap: number }>;
   };
 }
 
-export function OverviewPage({
-  envMode,
-  onInspectOrder,
-}: {
-  envMode: EnvMode;
-  onInspectOrder: (orderId: string) => void;
-}) {
+export function OverviewPage() {
   const [data, setData] = useState<OverviewResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
   useEffect(() => {
-    setLoading(true);
     api
       .get<OverviewResponse>('/overview')
       .then(setData)
@@ -88,31 +61,62 @@ export function OverviewPage({
       .finally(() => setLoading(false));
   }, []);
 
-  if (loading) return <div className="text-sm text-slate-400 py-8">Loading executive intelligence...</div>;
+  if (loading) return <div className="text-sm text-slate-400 py-8">Loading project overview...</div>;
   if (error) return <div className="rounded-lg border border-rose-500/30 bg-rose-500/10 p-4 text-sm text-rose-300">{error}</div>;
   if (!data) return null;
 
   const k = data.kpis;
-  const cards = [
-    { label: 'Total Tenant Orders', value: k.total_orders.toLocaleString(), sub: `Anomalies: ${k.anomaly_count} flagged`, icon: Package, color: 'text-blue-400' },
-    { label: 'Avg Delivery Time', value: `${k.avg_delivery_min} min`, sub: `90% Conformal: ${data.model_health.conformal_coverage_pct}% (±${data.model_health.conformal_margin_min}m)`, icon: Clock, color: 'text-emerald-400' },
-    { label: 'Predicted SLA Delays', value: `${k.predicted_delays_pct}%`, sub: `${k.predicted_delays_count.toLocaleString()} orders > 40m SLA`, icon: AlertTriangle, color: 'text-amber-400' },
-    { label: 'Dissatisfaction Risk', value: `${k.dissatisfaction_risk_pct}%`, sub: `${k.dissatisfaction_risk_count.toLocaleString()} orders >= 35% risk`, icon: ShieldCheck, color: 'text-rose-400' },
-    { label: 'Avg Preparation Time', value: `${k.avg_prep_min} min`, sub: `Peak Kitchen Util: ${k.kitchen_capacity_utilization_pct}%`, icon: Flame, color: 'text-violet-400' },
-    { label: 'Cancellation Rate', value: `${k.cancellation_rate_pct}%`, sub: k.cancellation_note, icon: Ban, color: 'text-slate-400' },
+  const kpiCards = [
+    {
+      label: 'Total Orders (Cleaned)',
+      value: k.total_cleaned_orders.toLocaleString(),
+      sub: `From ${k.total_raw_orders.toLocaleString()} raw records (30 duplicates removed)`,
+      icon: Package,
+      color: 'text-blue-400',
+    },
+    {
+      label: 'Average Delivery Time',
+      value: `${k.avg_delivery_min} min`,
+      sub: `Median: ${k.median_delivery_min}m · ${k.sla_breach_pct}% > 40m SLA`,
+      icon: Clock,
+      color: 'text-emerald-400',
+    },
+    {
+      label: 'Delivery Prediction Accuracy',
+      value: `MAE ${k.best_regressor_mae}m`,
+      sub: `${k.best_regressor_name} · RMSE ${k.best_regressor_rmse}m · R² ${k.best_regressor_r2}`,
+      icon: TrendingUp,
+      color: 'text-violet-400',
+    },
+    {
+      label: '90% Conformal Coverage',
+      value: `${k.conformal_coverage_pct}%`,
+      sub: `Margin ±${k.conformal_margin_min} min on ${data.splits.regression_test} test orders`,
+      icon: ShieldCheck,
+      color: 'text-cyan-400',
+    },
+    {
+      label: 'Customer Dissatisfaction',
+      value: `${k.dissatisfaction_rate_pct}%`,
+      sub: `${k.dissatisfied_count} Not Satisfied / ${k.satisfied_count} Satisfied (<4★)`,
+      icon: AlertTriangle,
+      color: 'text-amber-400',
+    },
+    {
+      label: 'Mean Customer Rating',
+      value: `${k.mean_customer_rating} / 5.0`,
+      sub: `Avg Prep: ${k.avg_prep_min}m · 661 unrated preserved as NaN`,
+      icon: Star,
+      color: 'text-yellow-400',
+    },
   ];
 
   return (
     <div className="space-y-6">
-      <PrototypeBanner
-        message={`${data.data_disclosure} Active workspace: ${
-          envMode === 'KITCHEN' ? 'FoodOps Kitchen (Outlet & Prep Focus)' : 'FoodOps Enterprise (Network & SLA Focus)'
-        }.`}
-      />
+      <PrototypeBanner message={data.data_disclosure} />
 
-      {/* KPI Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
-        {cards.map((c) => {
+        {kpiCards.map((c) => {
           const Icon = c.icon;
           return (
             <div key={c.label} className="rounded-xl border border-slate-800 bg-[#0f172a] p-4">
@@ -127,96 +131,70 @@ export function OverviewPage({
         })}
       </div>
 
-      {/* Charts & High Priority Alerts */}
-      <div className="grid grid-cols-1 xl:grid-cols-3 gap-5">
-        <div className="xl:col-span-2 rounded-xl border border-slate-800 bg-[#0f172a] p-5">
-          <div className="flex items-center justify-between mb-4">
-            <div>
-              <h2 className="text-sm font-semibold text-white">Hourly Delivery Duration &amp; Prep Trend</h2>
-              <p className="text-xs text-slate-400">24-hour operational profile computed from tenant order records</p>
-            </div>
-            <span className="text-xs font-mono text-blue-300 bg-blue-500/10 border border-blue-500/20 px-2.5 py-1 rounded">
-              Queue PR-AUC: {data.model_health.queue_pr_auc}
-            </span>
-          </div>
-          <div className="h-72">
+      {/* Charts */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div className="rounded-xl border border-slate-800 bg-[#0f172a] p-5">
+          <h2 className="text-sm font-semibold text-white mb-1">Average Customer Rating by Delivery Time Tier</h2>
+          <p className="text-xs text-slate-400 mb-4">Empirical drop in customer rating once delivery exceeds 45 minutes</p>
+          <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={data.hourly_trend}>
-                <defs>
-                  <linearGradient id="delivGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.35} />
-                    <stop offset="95%" stopColor="#3b82f6" stopOpacity={0} />
-                  </linearGradient>
-                  <linearGradient id="prepGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#8b5cf6" stopOpacity={0.3} />
-                    <stop offset="95%" stopColor="#8b5cf6" stopOpacity={0} />
-                  </linearGradient>
-                </defs>
+              <BarChart data={data.delivery_time_tiers}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-                <XAxis dataKey="hour" tick={{ fill: '#94a3b8', fontSize: 11 }} />
-                <YAxis tick={{ fill: '#94a3b8', fontSize: 11 }} unit="m" />
+                <XAxis dataKey="tier" tick={{ fill: '#94a3b8', fontSize: 11 }} />
+                <YAxis domain={[0, 5]} tick={{ fill: '#94a3b8', fontSize: 11 }} />
                 <Tooltip contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', fontSize: '12px' }} />
-                <Area type="monotone" dataKey="avg_delivery_min" name="Avg Delivery (min)" stroke="#3b82f6" fill="url(#delivGrad)" strokeWidth={2} />
-                <Area type="monotone" dataKey="avg_prep_min" name="Avg Prep (min)" stroke="#8b5cf6" fill="url(#prepGrad)" strokeWidth={2} />
-              </AreaChart>
+                <Bar dataKey="avg_rating" name="Mean Rating (★)" fill="#3b82f6" radius={[4, 4, 0, 0]} />
+              </BarChart>
             </ResponsiveContainer>
           </div>
         </div>
 
-        {/* High Priority Alerts */}
-        <div className="rounded-xl border border-slate-800 bg-[#0f172a] p-5 flex flex-col">
-          <div className="flex items-center justify-between mb-3">
-            <h2 className="text-sm font-semibold text-white">High-Priority Alerts</h2>
-            <span className="text-xs font-mono text-rose-300">{k.critical_risk_count} Critical</span>
-          </div>
-          <div className="space-y-2.5 flex-1 overflow-y-auto">
-            {data.high_priority_alerts.map((a) => (
-              <button
-                key={a.order_id}
-                onClick={() => onInspectOrder(a.order_id)}
-                className="w-full text-left rounded-lg border border-slate-800 bg-slate-900/70 hover:border-blue-500/50 p-3 transition"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono font-semibold text-white">{a.order_id}</span>
-                  <RiskBadge category={a.risk_category} score={a.priority_risk_score} />
-                </div>
-                <div className="text-[11px] text-slate-400 mt-1">
-                  {a.outlet_name} · ETA {a.predicted_delivery_min}m · {a.traffic} / {a.weather}
-                </div>
-              </button>
-            ))}
+        <div className="rounded-xl border border-slate-800 bg-[#0f172a] p-5">
+          <h2 className="text-sm font-semibold text-white mb-1">Global Feature Drivers (SHAP Mean |Impact|)</h2>
+          <p className="text-xs text-slate-400 mb-4">Top factors shifting predicted delivery duration in minutes</p>
+          <div className="h-64">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={data.global_shap.delivery_time_drivers.slice(0, 7)} layout="vertical" margin={{ left: 20 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
+                <XAxis type="number" tick={{ fill: '#94a3b8', fontSize: 11 }} unit="m" />
+                <YAxis type="category" dataKey="label" width={150} tick={{ fill: '#cbd5e1', fontSize: 11 }} />
+                <Tooltip contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', fontSize: '12px' }} />
+                <Bar dataKey="mean_abs_shap" name="Mean |SHAP| (min)" fill="#8b5cf6" radius={[0, 4, 4, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
           </div>
         </div>
       </div>
 
-      {/* Outlet Performance Table */}
+      {/* Regression Benchmark Summary */}
       <div className="rounded-xl border border-slate-800 bg-[#0f172a] p-5">
-        <h2 className="text-sm font-semibold text-white mb-3">Outlet Performance Summary</h2>
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 className="text-sm font-semibold text-white">Regression Model Benchmark (Held-Out Test N = {data.splits.regression_test})</h2>
+            <p className="text-xs text-slate-400">Train: {data.splits.regression_train} | Conformal Calibration: {data.splits.regression_calibration} | Test: {data.splits.regression_test}</p>
+          </div>
+        </div>
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
-            <thead className="border-b border-slate-800 text-slate-400 uppercase font-mono text-[11px]">
+          <table className="w-full text-left text-xs font-mono">
+            <thead className="border-b border-slate-800 text-slate-400">
               <tr>
-                <th className="py-2.5 pr-4">Outlet</th>
-                <th className="py-2.5 pr-4">Zone / City</th>
-                <th className="py-2.5 pr-4">Orders</th>
-                <th className="py-2.5 pr-4">Avg Prep</th>
-                <th className="py-2.5 pr-4">Avg Delivery</th>
-                <th className="py-2.5 pr-4">SLA Breach %</th>
-                <th className="py-2.5 pr-4">Critical Queue</th>
-                <th className="py-2.5">Avg Rating</th>
+                <th className="py-2 pr-4">Model</th>
+                <th className="py-2 pr-4">MAE (min)</th>
+                <th className="py-2 pr-4">RMSE (min)</th>
+                <th className="py-2 pr-4">R² Score</th>
+                <th className="py-2 pr-4">Median AE</th>
+                <th className="py-2">MAPE</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-800/70">
-              {data.outlet_performance.map((o) => (
-                <tr key={o.outlet_id} className="hover:bg-slate-900/60">
-                  <td className="py-2.5 pr-4 font-medium text-white">{o.name}</td>
-                  <td className="py-2.5 pr-4 text-slate-400">{o.zone_name}, {o.city}</td>
-                  <td className="py-2.5 pr-4 font-mono">{o.total_orders.toLocaleString()}</td>
-                  <td className="py-2.5 pr-4 font-mono">{o.avg_prep_min}m</td>
-                  <td className="py-2.5 pr-4 font-mono">{o.avg_delivery_min}m</td>
-                  <td className="py-2.5 pr-4 font-mono text-amber-300">{o.sla_breach_pct}%</td>
-                  <td className="py-2.5 pr-4 font-mono text-rose-300">{o.critical_orders}</td>
-                  <td className="py-2.5 font-mono text-emerald-300">{o.avg_rating ? `${o.avg_rating} ★` : '—'}</td>
+              {data.regression_comparison.map((r, i) => (
+                <tr key={i} className={i === 0 ? 'bg-blue-500/10' : ''}>
+                  <td className="py-2 pr-4 font-sans font-medium text-white">{String(r['Model'])}</td>
+                  <td className="py-2 pr-4 text-emerald-300">{String(r['MAE (min)'])}</td>
+                  <td className="py-2 pr-4">{String(r['RMSE (min)'])}</td>
+                  <td className="py-2 pr-4 text-blue-300">{String(r['R² Score'])}</td>
+                  <td className="py-2 pr-4">{String(r['Median AE (min)'])}</td>
+                  <td className="py-2">{String(r['MAPE (%)'])}%</td>
                 </tr>
               ))}
             </tbody>

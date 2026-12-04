@@ -1,73 +1,37 @@
-# FoodOps AI — AI-Powered Food Delivery Operations & Intelligence Platform
+# Food Delivery Time Prediction and Customer Satisfaction Risk Intelligence
 
-**FoodOps AI** is a full-stack, multi-tenant SaaS operational intelligence platform evolved from the *Food Delivery Time Prediction and Customer Satisfaction Risk Intelligence* project. It serves **FoodOps Kitchen** (cloud kitchens & multi-outlet restaurant chains) and **FoodOps Enterprise** (food delivery aggregators and fleet networks) on a shared AI intelligence engine.
-
----
-
-## Key Capabilities
-
-- **Dual Operating Environments:** Switch seamlessly between **FoodOps Kitchen** (prep throughput, kitchen capacity, outlet reliability) and **FoodOps Enterprise** (zone SLA risk, delivery network hotspots, fleet analytics).
-- **Multi-Model ML & Uncertainty Engine (`src/`):**
-  - **Delivery Time Regression:** `HistGradientBoostingRegressor` (`MAE = 2.59 min`, `RMSE = 3.32 min`, $R^2 = 0.9406$) benchmarked against 5 candidate architectures.
-  - **Split Conformal Prediction:** Distribution-free 90% prediction intervals (`89.45%` empirical coverage, margin $\pm 5.20\text{ min}$).
-  - **Cost-Sensitive Dissatisfaction Risk:** `Balanced HistGradientBoosting` (`65.14%` minority recall) & `Calibrated Balanced Random Forest` (`ROC-AUC = 0.9068`, `Brier = 0.0622`).
-  - **Explainable AI (SHAP):** Global and per-order `TreeExplainer` attributions explaining *why* a delivery is delayed or at risk.
-  - **Priority Risk Queue (Audited & Fixed):** Fixed index-alignment bug in queue evaluation—achieving **100.0% Precision@10%/20%/30%** (`1.61x` operational lift) and **PR-AUC = 0.9894**.
-  - **Chronological Demand Forecasting:** Hourly/daily/outlet volume forecasts (`MAE = 1.98 orders/hr`) with zero temporal leakage.
-  - **Isolation Forest Anomaly Detection:** Flags multivariate operational outliers (`4.0%` / `220` orders).
-  - **Kitchen Capacity, Retention Indicators, What-If Simulator & Action Engine.**
-- **Full-Stack SaaS Architecture (`backend/` & `frontend/`):**
-  - **Backend:** FastAPI + SQLAlchemy ORM + Alembic migrations (PostgreSQL in production via `DATABASE_URL`, SQLite local fallback `foodops.db`), bcrypt + JWT auth, 5-role RBAC, API keys, audit logs, CSV/Excel import validation, ReportLab PDF & CSV exports, and a controlled AI Business Assistant.
-  - **Frontend:** React + TypeScript + Vite + Tailwind CSS + Recharts dark enterprise dashboard with all **15 sidebar modules**, order detail SHAP drawer, spatial delivery zone plot, and live simulators.
+A Third-Year Computer Engineering Data Science Course Project implementing end-to-end data cleaning, exploratory data analysis, statistical hypothesis testing, multi-model machine learning, **Split Conformal Prediction**, **SHAP Explainability**, and an interactive 5-module web dashboard.
 
 ---
 
-## Quick Start (Local Windows / Linux / macOS)
+## Dashboard Modules (Simplified Academic Scope)
+1. **Overview** — Total records (`5,530` raw → `5,500` cleaned), average delivery duration, `HistGradientBoosting` accuracy (`MAE = 2.59 min`, `RMSE = 3.32 min`, $R^2 = 0.9406$), 90% Conformal coverage (`89.45%`), and dissatisfaction rate (`11.3%`).
+2. **Data Analysis** — Raw vs. cleaned counts, `30` duplicates removed, missing-value audit, `661` unrated orders preserved as `NaN`, descriptive statistics, Pearson/Spearman tests, correlation heatmap, and 300 DPI EDA charts.
+3. **Delivery Time Prediction** — Interactive form calling the trained `HistGradientBoostingRegressor` + 90% Conformal interval + local SHAP explanation + held-out test sample predictions.
+4. **Customer Satisfaction Analysis** — Pre-dispatch dissatisfaction risk prediction (`Calibrated Balanced Random Forest` / `Balanced HistGradientBoosting`), confusion matrix, local SHAP risk drivers, and prioritized risk queue (`PR-AUC = 0.9894`, `1.61x` Lift@K).
+5. **What-if Simulator** — Interactive sensitivity simulator for distance, prep time, traffic, weather, volume/capacity, and rider availability (explicitly labeled as a model-based simulation, not guaranteed causation).
 
-### 1. Run the Full SaaS Platform (Single Command)
+---
+
+## Quick Start on Windows
+
+### 1. Run the Web Dashboard
 ```powershell
 .\.venv\Scripts\python.exe run_foodops.py
 ```
-- Opens **FoodOps AI Dashboard** at `http://localhost:8000` (served from `frontend/dist/` via FastAPI).
-- Interactive OpenAPI Swagger Docs: `http://localhost:8000/api/docs`.
-- For frontend hot-reload dev mode (`http://localhost:5173`): `.\.venv\Scripts\python.exe run_foodops.py --dev`.
+Open **`http://127.0.0.1:8000`** in your browser (`http://127.0.0.1:8000/api/docs` for FastAPI docs).
 
-### 2. Demo Credentials (Pre-Seeded Isolated Tenants)
-Password for all demo accounts: `FoodOps@2026`
-- **Tenant 1 — CloudBite Kitchens (5,000 orders, 4 outlets):**
-  - `ops@cloudbite.ai` (`ops_manager`)
-  - `kitchen@cloudbite.ai` (`kitchen_manager`)
-  - `orgadmin@cloudbite.ai` (`org_admin`)
-  - `analyst@cloudbite.ai` (`analyst` — read-only RBAC demo)
-  - `admin@foodops.ai` (`super_admin`)
-- **Tenant 2 — MetroEats Aggregator Network (500 orders, 2 outlets):**
-  - `ops@metroeats.ai` (`org_admin` — verifies strict tenant data isolation)
-
-### 3. Preserve & Run Legacy CLI Pipeline & All 25 Automated Tests
+### 2. Run the Python ML Pipeline (CLI)
 ```powershell
-# Run all 25 unit & integration tests (13 legacy ML + 12 SaaS/API/RBAC/Isolation tests)
-.\.venv\Scripts\python.exe -m unittest discover -s tests -p "test_*.py" -v
-
-# Run canonical ML pipeline CLI
 .\.venv\Scripts\python.exe main.py --auto
+```
+
+### 3. Run All Automated Tests
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -p "test_*.py" -v
 ```
 
 ---
 
-## Data Provenance & Research Integrity Disclosure
-- The canonical dataset (`data/food_delivery_prototype_raw.csv`, 5,500 canonical rows post-deduplication, `seed=42`) is an **academic synthetic prototype**.
-- Geographic coordinates, customer IDs, courier IDs, and 30-day calendar timestamps in the SaaS layer are **deterministic demo overlays** clearly labeled across the UI and documentation.
-- Mock/sandbox integrations (`POS`, `OMS`, `Fleet`, `Maps`, `Weather`, `SMS/WhatsApp`) never pretend to be live integrations and list exact required environment credentials.
-
----
-
-## Documentation Index
-- [Product Overview](file:///c:/VIT/TY/DS/CP/docs/PRODUCT_OVERVIEW.md)
-- [System Architecture](file:///c:/VIT/TY/DS/CP/docs/SYSTEM_ARCHITECTURE.md)
-- [ML Model Documentation](file:///c:/VIT/TY/DS/CP/docs/ML_MODEL_DOCUMENTATION.md)
-- [API Documentation](file:///c:/VIT/TY/DS/CP/docs/API_DOCUMENTATION.md)
-- [Database Schema](file:///c:/VIT/TY/DS/CP/docs/DATABASE_SCHEMA.md)
-- [Security Architecture](file:///c:/VIT/TY/DS/CP/docs/SECURITY.md)
-- [Deployment Guide](file:///c:/VIT/TY/DS/CP/docs/DEPLOYMENT_GUIDE.md)
-- [Testing Report](file:///c:/VIT/TY/DS/CP/docs/TESTING_REPORT.md)
-- [Implementation Status](file:///c:/VIT/TY/DS/CP/docs/IMPLEMENTATION_STATUS.md)
+## Data Provenance Disclosure
+The workspace dataset ([food_delivery_prototype_raw.csv](file:///c:/VIT/TY/DS/CP/data/food_delivery_prototype_raw.csv)) is a **reproducible synthetic academic prototype (`5,530` raw rows → `5,500` cleaned rows, `seed=42`)**. Every metric and chart in the dashboard is computed directly from this dataset with zero hardcoded or fabricated metrics.

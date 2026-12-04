@@ -1,41 +1,23 @@
-# FoodOps AI — Implementation Status & Audit Checklist
+# Project Simplification & Implementation Report
 
-## Phase 1: Existing Project Audit — COMPLETED
-- Audited all 11 modules in `src/`, `main.py`, `tests/test_suite.py`, `data/`, `outputs/`, and legacy dashboard.
-- Created Git baseline checkpoint on `master` (`9c63c82`) and feature branch `feat/foodops-ai`.
-- Diagnosed root cause of baseline queue ranking failure (`0.94x` lift): `batch_assess()` sorted rows before `evaluate_prioritization_queue()` assigned unsorted `.values` ground-truth arrays. Fixed via index-aligned lookup -> **1.61x Lift@K, PR-AUC 0.9894**.
+## 1. Project Title
+**Food Delivery Time Prediction and Customer Satisfaction Risk Intelligence**
 
-## Phase 2: Backend, Database & Multi-Tenant Auth — COMPLETED
-- FastAPI application (`backend/app/main.py`) with lifespan initialization, rate limiting, and CORS.
-- SQLAlchemy multi-tenant schema (`backend/app/db/models.py`) + Alembic migration (`0001_initial_schema.py`) supporting PostgreSQL & local SQLite fallback.
-- JWT + bcrypt auth, API keys, 5-role RBAC (`super_admin`, `org_admin`, `ops_manager`, `kitchen_manager`, `analyst`), audit logging, and 2 isolated demo tenants seeded idempotently.
+## 2. Dataset Audit & Record Counts
+- **Original Raw Dataset:** `data/food_delivery_prototype_raw.csv` — **`5,530` records**, `14` columns (synthetic academic prototype, `seed=42`).
+  *(Note: Searched all workspace folders, backups, archives, and drives; no `55,000+`-record dataset exists on disk.)*
+- **Cleaned Dataset:** `data/food_delivery_prototype_cleaned.csv` — **`5,500` records**, `14` columns (`30` duplicate rows removed; `661` unrated `customer_rating`/`satisfaction` rows preserved as `NaN`; operational outliers capped at 1st/99th percentiles).
+- **Train / Calibration / Test Splits:**
+  - Regression (`N = 5,500`): `3,520` Train / `880` Conformal Calibration / `1,100` Held-out Test
+  - Classification (`N = 4,839` rated): `3,871` Train / `968` Stratified Held-out Test (`661` unrated excluded)
 
-## Phase 3: AI & Machine Learning Upgrades — COMPLETED
-- [x] Fixed Risk Ranking + PR-AUC, ROC-AUC, Lift@K, Calibration Bins, Threshold Optimization, Segment Evaluation (`src/risk_intelligence.py`).
-- [x] SHAP Global & Local Explainability (`src/xai_explainer.py`).
-- [x] Dedicated Preparation Time Predictor (`src/prep_time_model.py`).
-- [x] Chronological Demand Forecasting (`src/demand_forecasting.py`).
-- [x] Kitchen Capacity Intelligence (`src/kitchen_capacity.py`).
-- [x] Descriptive Customer Retention Indicators (`src/retention_intelligence.py`).
-- [x] Isolation Forest Anomaly Detection (`src/anomaly_detection.py`).
-- [x] Counterfactual What-If Simulator (`src/scenario_simulator.py`).
-- [x] Structured Rule-Based Action Engine (`src/action_engine.py`).
-- [x] Controlled AI Business Assistant (`backend/app/services/assistant_service.py`).
+## 3. Retained, Simplified & Removed Features
+- **Retained:** All canonical `src/` modules (`data_loader.py`, `data_cleaning.py`, `exploratory_analysis.py`, `statistical_analysis.py`, `regression_model.py`, `satisfaction_model.py`, `conformal_prediction.py`, `risk_intelligence.py` with index-alignment fix, `model_comparison.py`, `recommendations.py`, `xai_explainer.py`, `scenario_simulator.py`, `action_engine.py`), `main.py` CLI, and `tests/test_suite.py` (13 tests).
+- **Simplified:** FastAPI backend (`backend/app/main.py` + `backend/app/services/ml_service.py`) and React + TypeScript + Recharts dashboard (`frontend/`) streamlined to **5 core academic sections**: `Overview`, `Data Analysis`, `Delivery Time Prediction`, `Customer Satisfaction Analysis`, and `What-if Simulator`.
+- **Removed:** FoodOps Kitchen/Enterprise workspace switcher, multi-tenancy, JWT/bcrypt login wall, SQLite/Alembic SaaS tables, RBAC/API keys/audit logs, fleet/network/outlet management, AI Business Assistant, mock integrations, Dockerfiles, and `demand_forecasting`/`kitchen_capacity`/`retention_intelligence`/`prep_time_model`/`anomaly_detection`.
 
-## Phase 4: Enterprise SaaS Frontend — COMPLETED
-- React + TypeScript + Vite + Tailwind CSS + Recharts dark enterprise UI (`frontend/`).
-- Dual Environment Switcher (`FoodOps Kitchen` / `FoodOps Enterprise`) + all **15 Sidebar Pages** wired to FastAPI REST endpoints + Order Detail SHAP Drawer.
-
-## Phase 5: Enterprise, Data Import, Reports & Integrations — COMPLETED
-- CSV/Excel upload with column mapping, missing-value audit, preview, and optional tenant scoring/ingestion.
-- Live CSV and ReportLab PDF executive exports.
-- 6 Integration registries (`POS`, `OMS`, `DELIVERY`, `MAPS`, `WEATHER`, `NOTIFICATIONS`) explicitly labeled `MOCK_SANDBOX` / `READY_FOR_CREDENTIALS`.
-- Docker Compose (`PostgreSQL + Redis + FastAPI + Nginx`) ready.
-
-## Phase 6: Final Verification & Honest Remaining Limitations
-- **Verified:** All 25 tests pass (`test_suite.py` + `test_foodops_saas.py`), `frontend` builds cleanly, live server verified.
-- **Known Scope Boundaries (Documented Honestly):**
-  1. Underlying data is the 5,500-row synthetic prototype dataset with simulated geo/temporal/customer overlays.
-  2. Preparation time model has near-zero $R^2$ (`-0.0038`) because synthetic `preparation_time_min` was sampled independently without real kitchen-queue telemetry.
-  3. External integrations and LLM enhancement use mock/deterministic fallbacks until real API keys are provided in `.env`.
-  4. Local machine runs SQLite fallback (`foodops.db`); PostgreSQL & Redis are configured via `docker-compose.yml` for containerized deployment.
+## 4. Model Evaluation Summary
+- **Best Regressor (`HistGradientBoosting`):** `MAE = 2.59 min`, `RMSE = 3.32 min`, $R^2 = 0.9406$, `MAPE = 6.08%`.
+- **Split Conformal Prediction (90% Nominal):** `89.45%` empirical coverage, margin $\pm 5.20\text{ min}$.
+- **Satisfaction Classification:** `HistGradientBoosting (Balanced)` `65.14%` dissatisfied recall (`Macro F1 = 0.7780`); `Calibrated Balanced RF` `ROC-AUC = 0.9068`, `Brier = 0.0622`.
+- **Risk Queue Ranking ($N=180$ common test orders):** `PR-AUC = 0.9894`, `Precision@10%/20%/30% = 100.0%`, `Lift = 1.61x`.

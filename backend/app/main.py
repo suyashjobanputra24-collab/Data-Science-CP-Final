@@ -1,98 +1,131 @@
 """
-FoodOps AI — FastAPI Application Entrypoint
+FastAPI Backend for:
+Food Delivery Time Prediction and Customer Satisfaction Risk Intelligence
+
+Clean, student-explainable REST API serving real dataset statistics,
+trained ML predictions, 90% Conformal bounds, SHAP explanations, and What-If simulation.
 """
 
 from contextlib import asynccontextmanager
-import time
-from collections import defaultdict, deque
-from fastapi import FastAPI, Request, status
+from typing import Optional
+from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, FileResponse
 from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
 
-from backend.app.core.config import settings, ROOT_DIR
-from backend.app.db.session import engine, SessionLocal, Base
-from backend.app.db.seed import seed_database_if_empty
+from src.config import BASE_DIR, CHARTS_DIR
 from backend.app.services.ml_service import ml_service
-from backend.app.api import auth, operations, intelligence, platform
-
-# In-memory sliding window rate limiter (per client IP)
-_rate_buckets: dict[str, deque] = defaultdict(deque)
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Initialize database schema, ML intelligence service, and idempotent demo seed."""
-    Base.metadata.create_all(bind=engine)
     ml_service.initialize()
-    db = SessionLocal()
-    try:
-        seed_database_if_empty(db)
-    finally:
-        db.close()
     yield
 
 
 app = FastAPI(
-    title=settings.PROJECT_NAME,
-    version=settings.VERSION,
+    title="Food Delivery Time Prediction & Customer Satisfaction Risk Intelligence",
+    version="1.0.0",
     lifespan=lifespan,
     docs_url="/api/docs",
-    redoc_url="/api/redoc",
 )
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.CORS_ORIGINS,
-    allow_credentials=True,
+    allow_origins=["*"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
 
-@app.middleware("http")
-async def rate_limit_middleware(request: Request, call_next):
-    client_ip = request.client.host if request.client else "unknown"
-    now = time.time()
-    bucket = _rate_buckets[client_ip]
-    while bucket and (now - bucket[0]) > 60.0:
-        bucket.popleft()
-    if len(bucket) >= settings.RATE_LIMIT_PER_MINUTE:
-        return JSONResponse(
-            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
-            content={"detail": "Rate limit exceeded. Try again shortly."},
-        )
-    bucket.append(now)
-    return await call_next(request)
+class OrderInput(BaseModel):
+    distance_km: float = Field(5.4, ge=0.5, le=25.0)
+    preparation_time_min: float = Field(22.0, ge=5.0, le=60.0)
+    traffic: str = "Medium"
+    weather: str = "Clear"
+    hour: int = Field(19, ge=0, le=23)
+    number_of_items: int = Field(3, ge=1, le=15)
+    order_value: float = Field(550.0, ge=100.0, le=5000.0)
+    restaurant_rating: float = Field(4.2, ge=3.0, le=5.0)
+    courier_rating: float = Field(4.4, ge=3.0, le=5.0)
+    estimated_delivery_min: Optional[float] = None
 
 
-@app.get("/api/v1/health", tags=["System"])
-def health_check():
+class WhatIfInput(BaseModel):
+    distance_km: float = Field(5.4, ge=0.5, le=25.0)
+    preparation_time_min: float = Field(22.0, ge=5.0, le=60.0)
+    traffic: str = "High"
+    weather: str = "Clear"
+    order_value: float = Field(550.0, ge=100.0, le=5000.0)
+    number_of_items: int = Field(3, ge=1, le=15)
+    hour: int = Field(20, ge=0, le=23)
+    restaurant_rating: float = Field(4.2, ge=3.0, le=5.0)
+    courier_rating: float = Field(4.4, ge=3.0, le=5.0)
+    order_volume_per_hr: float = Field(24.0, ge=5.0, le=100.0)
+    kitchen_capacity_per_hr: float = Field(30.0, ge=5.0, le=100.0)
+    courier_availability_pct: float = Field(100.0, ge=30.0, le=100.0)
+
+
+@app.get("/api/health", tags=["System"])
+def health():
+    ml_service.initialize()
     return {
         "status": "healthy",
-        "service": "FoodOps AI Backend",
-        "version": settings.VERSION,
         "ml_initialized": ml_service.initialized,
-        "database_backend": "sqlite" if settings.DATABASE_URL.startswith("sqlite") else "postgresql",
+        "raw_records": ml_service.cleaning_summary["raw_records"],
+        "cleaned_records": ml_service.cleaning_summary["cleaned_records"],
     }
 
 
-app.include_router(auth.router, prefix=settings.API_V1_PREFIX)
-app.include_router(operations.router, prefix=settings.API_V1_PREFIX)
-app.include_router(intelligence.router, prefix=settings.API_V1_PREFIX)
-app.include_router(platform.router, prefix=settings.API_V1_PREFIX)
+@app.get("/api/overview", tags=["Dashboard"])
+def get_overview():
+    ml_service.initialize()
+    return ml_service.overview_cache
 
-# Serve built React SaaS bundle if present (single-port production/demo mode)
-FRONTEND_DIST = ROOT_DIR / "frontend" / "dist"
+
+@app.get("/api/data-analysis", tags=["Dashboard"])
+def get_data_analysis():
+    ml_service.initialize()
+    return ml_service.data_analysis_cache
+
+
+@app.get("/api/satisfaction-analysis", tags=["Dashboard"])
+def get_satisfaction_analysis():
+    ml_service.initialize()
+    return ml_service.satisfaction_cache
+
+
+@app.post("/api/predict/delivery-time", tags=["Prediction"])
+def predict_delivery_time(payload: OrderInput):
+    return ml_service.predict_order(payload.model_dump())
+
+
+@app.post("/api/predict/satisfaction", tags=["Prediction"])
+def predict_satisfaction(payload: OrderInput):
+    return ml_service.predict_order(payload.model_dump())
+
+
+@app.post("/api/simulate", tags=["Simulation"])
+def simulate(payload: WhatIfInput):
+    return ml_service.run_what_if(payload.model_dump())
+
+
+# Serve generated 300 DPI matplotlib/seaborn charts
+if CHARTS_DIR.exists():
+    app.mount("/charts", StaticFiles(directory=str(CHARTS_DIR)), name="eda-charts")
+
+# Serve compiled React frontend
+FRONTEND_DIST = BASE_DIR / "frontend" / "dist"
 if FRONTEND_DIST.exists() and (FRONTEND_DIST / "index.html").exists():
     assets_dir = FRONTEND_DIST / "assets"
     if assets_dir.exists():
         app.mount("/assets", StaticFiles(directory=str(assets_dir)), name="frontend-assets")
 
     @app.get("/{full_path:path}", include_in_schema=False)
-    def serve_spa(full_path: str):
+    def serve_frontend(full_path: str):
         if full_path.startswith("api/"):
-            return JSONResponse(status_code=404, content={"detail": "API endpoint not found"})
+            return JSONResponse(status_code=404, content={"detail": "Not found"})
         candidate = FRONTEND_DIST / full_path
         if full_path and candidate.exists() and candidate.is_file():
             return FileResponse(str(candidate))
