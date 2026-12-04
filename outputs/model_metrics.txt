@@ -197,8 +197,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -207,8 +207,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -217,8 +217,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -227,8 +227,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -237,8 +237,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -247,8 +247,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -257,8 +257,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -267,8 +267,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -277,8 +277,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -287,8 +287,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -297,8 +297,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -307,8 +307,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -317,8 +317,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -327,8 +327,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -337,8 +337,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -347,8 +347,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -357,8 +357,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -367,8 +367,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -377,8 +377,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -387,8 +387,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -397,8 +397,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -407,8 +407,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -417,8 +417,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -427,8 +427,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -437,8 +437,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -447,8 +447,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -457,8 +457,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -467,8 +467,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -477,8 +477,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -487,8 +487,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -497,8 +497,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -507,8 +507,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -517,8 +517,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -527,8 +527,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -537,8 +537,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -547,8 +547,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -557,8 +557,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -567,8 +567,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -577,8 +577,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -587,8 +587,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -597,8 +597,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -607,8 +607,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -617,8 +617,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -627,8 +627,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -637,8 +637,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -647,8 +647,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -657,8 +657,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -667,8 +667,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -677,8 +677,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -687,8 +687,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -697,8 +697,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -707,8 +707,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -717,8 +717,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -727,8 +727,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -737,8 +737,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -747,8 +747,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -757,8 +757,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -767,8 +767,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -777,8 +777,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -787,8 +787,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -797,8 +797,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -807,8 +807,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -817,8 +817,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -827,8 +827,8 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
@@ -837,6 +837,6 @@ Calibrated Balanced Random Forest (Proactive)    0.9194                 0.4862  
   • Mean Width:         10.41 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 61.1% (Lift: 0.98x)
-  • Top 20% Queue Precision: 58.3% (Lift: 0.94x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.61x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.61x)
 =

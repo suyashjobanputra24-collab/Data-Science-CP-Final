@@ -134,33 +134,155 @@
     "total_observed_delays": 112,
     "total_observed_dissatisfactions": 18,
     "baseline_failure_rate": 0.6222,
+    "baseline_delay_rate": 0.6222,
+    "baseline_dissatisfaction_rate": 0.1,
+    "ranking_metrics": {
+      "pr_auc_failure": 0.9894,
+      "roc_auc_failure": 0.9837,
+      "pr_auc_delay": 0.9899,
+      "pr_auc_dissatisfaction": 0.6162,
+      "brier_delay": 0.0479,
+      "brier_dissatisfaction": 0.0613,
+      "optimal_risk_threshold": 19.2,
+      "optimal_f1_at_threshold": 0.9565
+    },
+    "calibration_bins": [
+      {
+        "bin": "0-20%",
+        "count": 54,
+        "mean_predicted_delay_prob": 0.031,
+        "observed_delay_rate": 0.0
+      },
+      {
+        "bin": "20-40%",
+        "count": 10,
+        "mean_predicted_delay_prob": 0.311,
+        "observed_delay_rate": 0.4
+      },
+      {
+        "bin": "40-60%",
+        "count": 8,
+        "mean_predicted_delay_prob": 0.477,
+        "observed_delay_rate": 0.625
+      },
+      {
+        "bin": "60-80%",
+        "count": 11,
+        "mean_predicted_delay_prob": 0.714,
+        "observed_delay_rate": 0.818
+      },
+      {
+        "bin": "80-100%",
+        "count": 97,
+        "mean_predicted_delay_prob": 0.972,
+        "observed_delay_rate": 0.969
+      }
+    ],
+    "segment_evaluation": {
+      "traffic": [
+        {
+          "segment": "High",
+          "orders": 45,
+          "failure_rate": 0.8222,
+          "precision_at_20": 1.0,
+          "lift_at_20": 1.22,
+          "mean_risk_score": 47.5
+        },
+        {
+          "segment": "Jam",
+          "orders": 18,
+          "failure_rate": 0.8333,
+          "precision_at_20": 1.0,
+          "lift_at_20": 1.2,
+          "mean_risk_score": 54.3
+        },
+        {
+          "segment": "Low",
+          "orders": 38,
+          "failure_rate": 0.4474,
+          "precision_at_20": 1.0,
+          "lift_at_20": 2.24,
+          "mean_risk_score": 27.6
+        },
+        {
+          "segment": "Medium",
+          "orders": 79,
+          "failure_rate": 0.5443,
+          "precision_at_20": 1.0,
+          "lift_at_20": 1.84,
+          "mean_risk_score": 29.8
+        }
+      ],
+      "weather": [
+        {
+          "segment": "Clear",
+          "orders": 87,
+          "failure_rate": 0.6322,
+          "precision_at_20": 1.0,
+          "lift_at_20": 1.58,
+          "mean_risk_score": 35.8
+        },
+        {
+          "segment": "Cloudy",
+          "orders": 47,
+          "failure_rate": 0.5532,
+          "precision_at_20": 1.0,
+          "lift_at_20": 1.81,
+          "mean_risk_score": 31.9
+        },
+        {
+          "segment": "Foggy",
+          "orders": 17,
+          "failure_rate": 0.5882,
+          "precision_at_20": 1.0,
+          "lift_at_20": 1.7,
+          "mean_risk_score": 38.0
+        },
+        {
+          "segment": "Rainy",
+          "orders": 24,
+          "failure_rate": 0.7083,
+          "precision_at_20": 1.0,
+          "lift_at_20": 1.41,
+          "mean_risk_score": 42.0
+        },
+        {
+          "segment": "Stormy",
+          "orders": 5,
+          "failure_rate": 0.8,
+          "precision_at_20": 1.0,
+          "lift_at_20": 1.25,
+          "mean_risk_score": 50.9
+        }
+      ]
+    },
     "cutoffs": {
       "top_10%": {
         "orders_evaluated_k": 18,
-        "failures_captured": 11,
-        "delays_captured": 11,
-        "dissatisfactions_captured": 0,
-        "precision_at_k": 0.6111,
-        "recall_at_k": 0.0982,
-        "operational_lift": 0.98
+        "failures_captured": 18,
+        "delays_captured": 18,
+        "dissatisfactions_captured": 9,
+        "precision_at_k": 1.0,
+        "recall_at_k": 0.1607,
+        "operational_lift": 1.61
       },
       "top_20%": {
         "orders_evaluated_k": 36,
-        "failures_captured": 21,
-        "delays_captured": 21,
-        "dissatisfactions_captured": 2,
-        "precision_at_k": 0.5833,
-        "recall_at_k": 0.1875,
-        "operational_lift": 0.94
+        "failures_captured": 36,
+        "delays_captured": 36,
+        "dissatisfactions_captured": 12,
+        "precision_at_k": 1.0,
+        "recall_at_k": 0.3214,
+        "operational_lift": 1.61
       },
       "top_30%": {
         "orders_evaluated_k": 54,
-        "failures_captured": 31,
-        "delays_captured": 31,
-        "dissatisfactions_captured": 3,
-        "precision_at_k": 0.5741,
-        "recall_at_k": 0.2768,
-        "operational_lift": 0.92
+        "failures_captured": 54,
+        "delays_captured": 54,
+        "dissatisfactions_captured": 13,
+        "precision_at_k": 1.0,
+        "recall_at_k": 0.4821,
+        "operational_lift": 1.61
       }
     }
   },
@@ -168,26 +290,30 @@
     {
       "Configuration": "Full Multi-Factor Risk Priority (Delay + Dissat + Severity + Uncertainty)",
       "Weights (w_del, w_dis, w_sev, w_unc)": "(0.35, 0.35, 0.15, 0.15)",
-      "Precision@20%": 0.5833,
-      "Operational Lift": 0.94
+      "Precision@20%": 1.0,
+      "PR-AUC": 0.9894,
+      "Operational Lift": 1.61
     },
     {
       "Configuration": "Ablation: Delay Probability Only",
       "Weights (w_del, w_dis, w_sev, w_unc)": "(1.00, 0.00, 0.00, 0.00)",
-      "Precision@20%": 0.5833,
-      "Operational Lift": 0.94
+      "Precision@20%": 1.0,
+      "PR-AUC": 0.9899,
+      "Operational Lift": 1.61
     },
     {
       "Configuration": "Ablation: Dissatisfaction Probability Only",
       "Weights (w_del, w_dis, w_sev, w_unc)": "(0.00, 1.00, 0.00, 0.00)",
-      "Precision@20%": 0.5833,
-      "Operational Lift": 0.94
+      "Precision@20%": 1.0,
+      "PR-AUC": 0.9459,
+      "Operational Lift": 1.61
     },
     {
       "Configuration": "Ablation: Exclude Uncertainty (Conformal Width Removed)",
       "Weights (w_del, w_dis, w_sev, w_unc)": "(0.45, 0.45, 0.10, 0.00)",
-      "Precision@20%": 0.5833,
-      "Operational Lift": 0.94
+      "Precision@20%": 1.0,
+      "PR-AUC": 0.9894,
+      "Operational Lift": 1.61
     }
   ],
   "segment_traffic": [

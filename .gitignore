@@ -24,3 +24,9 @@ Desktop.ini
 
 # Temporary outputs (keep directory structure if needed)
 *.tmp
+
+# SaaS Frontend & Local Runtime Artifacts
+frontend/node_modules/
+frontend/dist/
+foodops.db
+.env

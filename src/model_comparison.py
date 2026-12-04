@@ -346,10 +346,12 @@ def run_comprehensive_benchmarking(
     ablation_results = []
     # Full Model
     full_top20 = queue_eval["cutoffs"]["top_20%"]["precision_at_k"]
+    full_pr_auc = queue_eval.get("ranking_metrics", {}).get("pr_auc_failure", 0.0)
     ablation_results.append({
         "Configuration": "Full Multi-Factor Risk Priority (Delay + Dissat + Severity + Uncertainty)",
         "Weights (w_del, w_dis, w_sev, w_unc)": "(0.35, 0.35, 0.15, 0.15)",
         "Precision@20%": round(full_top20, 4),
+        "PR-AUC": round(full_pr_auc, 4),
         "Operational Lift": round(queue_eval["cutoffs"]["top_20%"]["operational_lift"], 2),
     })
 
@@ -364,6 +366,7 @@ def run_comprehensive_benchmarking(
         "Configuration": "Ablation: Delay Probability Only",
         "Weights (w_del, w_dis, w_sev, w_unc)": "(1.00, 0.00, 0.00, 0.00)",
         "Precision@20%": round(abl1["cutoffs"]["top_20%"]["precision_at_k"], 4),
+        "PR-AUC": round(abl1.get("ranking_metrics", {}).get("pr_auc_failure", 0.0), 4),
         "Operational Lift": round(abl1["cutoffs"]["top_20%"]["operational_lift"], 2),
     })
 
@@ -378,6 +381,7 @@ def run_comprehensive_benchmarking(
         "Configuration": "Ablation: Dissatisfaction Probability Only",
         "Weights (w_del, w_dis, w_sev, w_unc)": "(0.00, 1.00, 0.00, 0.00)",
         "Precision@20%": round(abl2["cutoffs"]["top_20%"]["precision_at_k"], 4),
+        "PR-AUC": round(abl2.get("ranking_metrics", {}).get("pr_auc_failure", 0.0), 4),
         "Operational Lift": round(abl2["cutoffs"]["top_20%"]["operational_lift"], 2),
     })
 
@@ -392,6 +396,7 @@ def run_comprehensive_benchmarking(
         "Configuration": "Ablation: Exclude Uncertainty (Conformal Width Removed)",
         "Weights (w_del, w_dis, w_sev, w_unc)": "(0.45, 0.45, 0.10, 0.00)",
         "Precision@20%": round(abl3["cutoffs"]["top_20%"]["precision_at_k"], 4),
+        "PR-AUC": round(abl3.get("ranking_metrics", {}).get("pr_auc_failure", 0.0), 4),
         "Operational Lift": round(abl3["cutoffs"]["top_20%"]["operational_lift"], 2),
     })
 

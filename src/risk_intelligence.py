@@ -14,6 +14,7 @@ from typing import Dict, Any, List, Optional, Tuple
 import numpy as np
 import pandas as pd
 from scipy.stats import norm
+from sklearn.metrics import average_precision_score, roc_auc_score, brier_score_loss, precision_recall_curve
 
 from src.config import (
     SLA_DELIVERY_THRESHOLD_MIN,
@@ -275,13 +276,20 @@ class DeliveryRiskIntelligenceEngine:
         Evaluate whether high-ranked orders in the priority queue actually capture
         real observed operational failures (delays > SLA threshold or customer dissatisfaction).
 
-        Computes:
-        - Precision@K: Fraction of top K orders that had an actual delay or dissatisfaction
-        - Recall@K / Capture Rate: Fraction of all failure cases captured in top K
+        Fixes index-alignment so sorted queue rows match exact ground-truth labels, and computes:
+        - Precision@K, Recall@K, Lift@K across top K% cutoffs
+        - PR-AUC (Average Precision) & ROC-AUC for ranking quality
+        - Probability Calibration (Brier score & reliability bins)
+        - Threshold Optimization (F1-optimal risk score cutoff)
+        - Segment-level queue evaluation (by traffic and weather)
         """
+        # Preserve ground truth aligned with X_test index before batch_assess sorts descending
+        deliv_aligned = pd.Series(np.asarray(y_test_delivery), index=X_test.index)
+        sat_aligned = pd.Series(np.asarray(y_test_satisfaction), index=X_test.index)
+
         assessed_df = self.batch_assess(X_test)
-        assessed_df["actual_delivery_min"] = y_test_delivery.values
-        assessed_df["actual_satisfaction"] = y_test_satisfaction.values
+        assessed_df["actual_delivery_min"] = deliv_aligned.loc[assessed_df.index].values
+        assessed_df["actual_satisfaction"] = sat_aligned.loc[assessed_df.index].values
 
         # Ground truth failure: actual delay > SLA OR actual dissatisfaction
         is_delayed = assessed_df["actual_delivery_min"] > self.sla_threshold_min
@@ -294,6 +302,69 @@ class DeliveryRiskIntelligenceEngine:
         total_dissat = int(is_dissatisfied.sum())
 
         base_failure_rate = float(total_failures / total_orders) if total_orders > 0 else 0.0
+        base_delay_rate = float(total_delays / total_orders) if total_orders > 0 else 0.0
+        base_dissat_rate = float(total_dissat / total_orders) if total_orders > 0 else 0.0
+
+        # Ranking quality metrics: PR-AUC & ROC-AUC
+        norm_scores = assessed_df["priority_risk_score"].values / 100.0
+        y_fail_bin = is_critical_failure.astype(int).values
+        y_delay_bin = is_delayed.astype(int).values
+        y_dissat_bin = is_dissatisfied.astype(int).values
+
+        pr_auc_failure = float(average_precision_score(y_fail_bin, norm_scores)) if 0 < total_failures < total_orders else base_failure_rate
+        roc_auc_failure = float(roc_auc_score(y_fail_bin, norm_scores)) if 0 < total_failures < total_orders else 0.5
+        pr_auc_delay = float(average_precision_score(y_delay_bin, assessed_df["delay_probability"].values)) if 0 < total_delays < total_orders else base_delay_rate
+        pr_auc_dissat = float(average_precision_score(y_dissat_bin, assessed_df["dissatisfaction_probability"].values)) if 0 < total_dissat < total_orders else base_dissat_rate
+
+        # Calibration metrics (Brier & reliability bins for delay_probability and dissatisfaction_probability)
+        brier_delay = float(brier_score_loss(y_delay_bin, assessed_df["delay_probability"].values)) if total_orders > 0 else 0.0
+        brier_dissat = float(brier_score_loss(y_dissat_bin, assessed_df["dissatisfaction_probability"].values)) if total_orders > 0 else 0.0
+
+        calibration_bins = []
+        bins = [0.0, 0.2, 0.4, 0.6, 0.8, 1.01]
+        for idx_b in range(len(bins) - 1):
+            mask_b = (assessed_df["delay_probability"] >= bins[idx_b]) & (assessed_df["delay_probability"] < bins[idx_b + 1])
+            if mask_b.sum() > 0:
+                calibration_bins.append({
+                    "bin": f"{int(bins[idx_b]*100)}-{int(min(1.0, bins[idx_b+1])*100)}%",
+                    "count": int(mask_b.sum()),
+                    "mean_predicted_delay_prob": round(float(assessed_df.loc[mask_b, "delay_probability"].mean()), 3),
+                    "observed_delay_rate": round(float(is_delayed.loc[mask_b].mean()), 3),
+                })
+
+        # Threshold Optimization (F1-optimal cutoff on priority_risk_score for failure capture)
+        best_threshold = 50.0
+        best_f1 = 0.0
+        if 0 < total_failures < total_orders:
+            precisions, recalls, thresholds = precision_recall_curve(y_fail_bin, assessed_df["priority_risk_score"].values)
+            f1_vals = np.where((precisions + recalls) > 0, 2 * precisions * recalls / (precisions + recalls), 0.0)
+            if len(thresholds) > 0:
+                best_idx = int(np.argmax(f1_vals[:-1]))
+                best_threshold = float(thresholds[best_idx])
+                best_f1 = float(f1_vals[best_idx])
+
+        # Segment-level evaluation by traffic & weather
+        segment_eval = {}
+        for seg_col in ["traffic", "weather"]:
+            if seg_col in assessed_df.columns:
+                seg_rows = []
+                for seg_val, grp in assessed_df.groupby(seg_col):
+                    if len(grp) == 0:
+                        continue
+                    grp_fail = (grp["actual_delivery_min"] > self.sla_threshold_min) | (grp["actual_satisfaction"] == "Not Satisfied")
+                    seg_base = float(grp_fail.mean())
+                    top_n = max(1, int(round(len(grp) * 0.20)))
+                    top_grp_prec = float(grp_fail.iloc[:top_n].mean())
+                    seg_lift = float(top_grp_prec / seg_base) if seg_base > 0 else 1.0
+                    seg_rows.append({
+                        "segment": str(seg_val),
+                        "orders": int(len(grp)),
+                        "failure_rate": round(seg_base, 4),
+                        "precision_at_20": round(top_grp_prec, 4),
+                        "lift_at_20": round(seg_lift, 2),
+                        "mean_risk_score": round(float(grp["priority_risk_score"].mean()), 1),
+                    })
+                segment_eval[seg_col] = seg_rows
 
         queue_results = {
             "total_test_orders": total_orders,
@@ -301,6 +372,20 @@ class DeliveryRiskIntelligenceEngine:
             "total_observed_delays": total_delays,
             "total_observed_dissatisfactions": total_dissat,
             "baseline_failure_rate": round(base_failure_rate, 4),
+            "baseline_delay_rate": round(base_delay_rate, 4),
+            "baseline_dissatisfaction_rate": round(base_dissat_rate, 4),
+            "ranking_metrics": {
+                "pr_auc_failure": round(pr_auc_failure, 4),
+                "roc_auc_failure": round(roc_auc_failure, 4),
+                "pr_auc_delay": round(pr_auc_delay, 4),
+                "pr_auc_dissatisfaction": round(pr_auc_dissat, 4),
+                "brier_delay": round(brier_delay, 4),
+                "brier_dissatisfaction": round(brier_dissat, 4),
+                "optimal_risk_threshold": round(best_threshold, 1),
+                "optimal_f1_at_threshold": round(best_f1, 4),
+            },
+            "calibration_bins": calibration_bins,
+            "segment_evaluation": segment_eval,
             "cutoffs": {},
         }
 
