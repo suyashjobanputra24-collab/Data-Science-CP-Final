@@ -3,11 +3,11 @@
  Target Variable: actual_delivery_min
  (Evaluated strictly on held-out 20% test set)
 ==========================================================
-Training Records:            80,000
-Testing Records (Held-out):  20,000
-Mean Absolute Error (MAE):   3.00 minutes
-Root Mean Squared Error (RMSE): 3.97 minutes
-R-squared Score (R²):        0.9168 (91.68% variance explained)
+Training Records:            78,733
+Testing Records (Held-out):  19,684
+Mean Absolute Error (MAE):   3.02 minutes
+Root Mean Squared Error (RMSE): 3.98 minutes
+R-squared Score (R²):        0.9156 (91.56% variance explained)
 ==========================================================
 
 
@@ -16,31 +16,31 @@ R-squared Score (R²):        0.9168 (91.68% variance explained)
  Target Variable: satisfaction ('Satisfied' vs 'Not Satisfied')
  (Evaluated strictly on held-out stratified 20% test set)
 ==========================================================
-Total Records in Dataset:      100,000
-Unrated Orders (Excluded):     11,995 (12.0%)
-Training Records (Stratified): 70,404
-Testing Records (Held-out):    17,601
-Accuracy:                      0.9267 (92.67%)
-Precision (Class: Satisfied): 0.9352
-Recall (Class: Satisfied):    0.9854
-F1-Score (Class: Satisfied):  0.9596
-Macro F1-Score:                0.7801
-Weighted F1-Score:             0.9181
+Total Records in Dataset:      98,417
+Unrated Orders (Excluded):     11,780 (12.0%)
+Training Records (Stratified): 69,309
+Testing Records (Held-out):    17,328
+Accuracy:                      0.9300 (93.00%)
+Precision (Class: Satisfied): 0.9372
+Recall (Class: Satisfied):    0.9869
+F1-Score (Class: Satisfied):  0.9614
+Macro F1-Score:                0.7912
+Weighted F1-Score:             0.9220
 
 Classification Report:
                precision    recall  f1-score   support
 
-Not Satisfied     0.8098    0.4774    0.6007      2034
-    Satisfied     0.9352    0.9854    0.9596     15567
+Not Satisfied     0.8325    0.4953    0.6211      2007
+    Satisfied     0.9372    0.9869    0.9614     15321
 
-     accuracy                         0.9267     17601
-    macro avg     0.8725    0.7314    0.7801     17601
- weighted avg     0.9207    0.9267    0.9181     17601
+     accuracy                         0.9300     17328
+    macro avg     0.8849    0.7411    0.7912     17328
+ weighted avg     0.9251    0.9300    0.9220     17328
 
 Confusion Matrix:
 Labels: ['Not Satisfied', 'Satisfied']
-[[  971  1063]
- [  228 15339]]
+[[  994  1013]
+ [  200 15121]]
 ==========================================================
 
 =================================================================
@@ -177,666 +177,666 @@ Labels: ['Not Satisfied', 'Satisfied']
 
 1. DELIVERY TIME REGRESSION BENCHMARK:
                        Model  MAE (min)  RMSE (min)  R² Score  Median AE (min)  Max Error (min)  MAPE (%)
-        HistGradientBoosting       2.28        2.93    0.9546             1.88            24.91      5.51
-     Random Forest Regressor       2.44        3.13    0.9483             2.01            26.01      5.92
-Ridge Regression (alpha=1.0)       3.00        3.97    0.9168             2.38            36.32      7.19
-  Multiple Linear Regression       3.00        3.97    0.9168             2.38            36.32      7.19
-      ElasticNet (alpha=0.1)       3.31        4.54    0.8911             2.52            37.14      7.55
+        HistGradientBoosting       2.30        2.97    0.9529             1.91            28.83      5.54
+     Random Forest Regressor       2.43        3.13    0.9475             2.01            28.67      5.90
+Ridge Regression (alpha=1.0)       3.02        3.98    0.9156             2.41            26.82      7.24
+  Multiple Linear Regression       3.02        3.98    0.9156             2.41            26.82      7.24
+      ElasticNet (alpha=0.1)       3.27        4.48    0.8926             2.48            34.17      7.48
 
 2. CUSTOMER SATISFACTION CLASSIFICATION BENCHMARK:
                                         Model  Accuracy  Recall (Dissatisfied)  Precision (Dissatisfied)  F1 (Dissatisfied)  Macro F1  ROC-AUC  Brier Score
-      Random Forest (Cost-Sensitive Balanced)    0.8876                 0.7611                    0.5092             0.6102    0.7723   0.9204       0.0844
-Calibrated Balanced Random Forest (Proactive)    0.9186                 0.5487                    0.6842             0.6090    0.7818   0.9195       0.0600
-             Random Forest (Baseline Default)    0.9267                 0.4774                    0.8098             0.6007    0.7801   0.9252       0.0559
-              HistGradientBoosting (Balanced)    0.8646                 0.8324                    0.4533             0.5869    0.7530   0.9305       0.0971
-               Logistic Regression (Balanced)    0.8475                 0.8569                    0.4213             0.5649    0.7362   0.9280       0.1067
+Calibrated Balanced Random Forest (Proactive)    0.9234                 0.5710                    0.7109             0.6333    0.7953   0.9257       0.0572
+             Random Forest (Baseline Default)    0.9300                 0.4953                    0.8325             0.6211    0.7912   0.9308       0.0540
+      Random Forest (Cost-Sensitive Balanced)    0.8858                 0.7768                    0.5045             0.6117    0.7724   0.9255       0.0829
+              HistGradientBoosting (Balanced)    0.8646                 0.8435                    0.4545             0.5907    0.7548   0.9336       0.0950
+               Logistic Regression (Balanced)    0.8487                 0.8705                    0.4253             0.5714    0.7398   0.9331       0.1045
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =
 
 3. SPLIT CONFORMAL PREDICTION (90% Nominal Guarantee):
-  • Empirical Coverage: 90.46%
-  • Conformal Margin:   ±4.74 minutes
-  • Mean Width:         9.47 minutes
+  • Empirical Coverage: 90.12%
+  • Conformal Margin:   ±4.72 minutes
+  • Mean Width:         9.44 minutes
 
 4. PRIORITIZATION QUEUE PERFORMANCE:
-  • Top 10% Queue Precision: 100.0% (Lift: 1.71x)
-  • Top 20% Queue Precision: 100.0% (Lift: 1.71x)
+  • Top 10% Queue Precision: 100.0% (Lift: 1.73x)
+  • Top 20% Queue Precision: 100.0% (Lift: 1.73x)
 =

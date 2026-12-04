@@ -25,14 +25,14 @@ class TestDashboardAPI(unittest.TestCase):
         self.assertEqual(r.status_code, 200)
         data = r.json()
         self.assertTrue(data["ml_initialized"])
-        self.assertEqual(data["raw_records"], 100500)
-        self.assertEqual(data["cleaned_records"], 100000)
+        self.assertEqual(data["raw_records"], 98880)
+        self.assertEqual(data["cleaned_records"], 98417)
 
     def test_overview_metrics_match_dataset(self):
         r = self.client.get("/api/overview")
         self.assertEqual(r.status_code, 200)
         body = r.json()
-        self.assertEqual(body["kpis"]["total_cleaned_orders"], 100000)
+        self.assertEqual(body["kpis"]["total_cleaned_orders"], 98417)
         self.assertGreater(len(body["regression_comparison"]), 0)
         self.assertGreater(len(body["sample_test_predictions"]), 0)
 
@@ -40,7 +40,7 @@ class TestDashboardAPI(unittest.TestCase):
         r = self.client.get("/api/data-analysis")
         self.assertEqual(r.status_code, 200)
         body = r.json()
-        self.assertEqual(body["cleaning_summary"]["duplicates_removed"], 500)
+        self.assertEqual(body["cleaning_summary"]["duplicates_removed"], 463)
         self.assertGreater(body["cleaning_summary"]["unrated_orders_preserved_nan"], 10000)
         self.assertGreater(len(body["descriptive_stats"]), 0)
         self.assertGreater(len(body["charts"]), 0)

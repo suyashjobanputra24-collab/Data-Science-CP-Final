@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   LayoutDashboard,
   Database,
@@ -8,6 +8,7 @@ import {
   Menu,
   X,
 } from 'lucide-react';
+import { api } from '../api/client';
 import type { NavSection } from '../types/foodops';
 
 interface Props {
@@ -31,7 +32,15 @@ const NAV_ITEMS: Array<{
 
 export function Layout({ activeSection, onSelectSection, children }: Props) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [counts, setCounts] = useState<{ raw: number; cleaned: number } | null>(null);
   const current = NAV_ITEMS.find((i) => i.id === activeSection) ?? NAV_ITEMS[0];
+
+  useEffect(() => {
+    api
+      .get<{ raw_records: number; cleaned_records: number }>('/health')
+      .then((r) => setCounts({ raw: r.raw_records, cleaned: r.cleaned_records }))
+      .catch(() => {});
+  }, []);
 
   const sidebar = (
     <div className="flex h-full flex-col bg-[#0b1120] border-r border-slate-800">
@@ -72,8 +81,12 @@ export function Layout({ activeSection, onSelectSection, children }: Props) {
       </nav>
 
       <div className="p-4 border-t border-slate-800 text-[11px] text-slate-400 space-y-1">
-        <div className="font-medium text-slate-300">Synthetic Dataset (1 Lakh)</div>
-        <div>100,500 raw → 100,000 cleaned records (seed=42)</div>
+        <div className="font-medium text-slate-300">Synthetic Dataset (seed=42)</div>
+        <div>
+          {counts
+            ? `${counts.raw.toLocaleString()} raw → ${counts.cleaned.toLocaleString()} cleaned`
+            : 'Loading dataset counts...'}
+        </div>
       </div>
     </div>
   );
@@ -104,7 +117,7 @@ export function Layout({ activeSection, onSelectSection, children }: Props) {
             </div>
           </div>
           <span className="hidden sm:inline-flex items-center rounded-md border border-blue-500/30 bg-blue-500/10 px-2.5 py-1 text-[11px] font-mono text-blue-300">
-            Synthetic Dataset · 100,000 Cleaned Records
+            {counts ? `Synthetic Dataset · ${counts.cleaned.toLocaleString()} Cleaned Records` : 'Synthetic Dataset'}
           </span>
         </header>
 
