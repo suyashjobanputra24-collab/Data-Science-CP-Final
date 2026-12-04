@@ -72,8 +72,8 @@ export function Layout({ activeSection, onSelectSection, children }: Props) {
       </nav>
 
       <div className="p-4 border-t border-slate-800 text-[11px] text-slate-400 space-y-1">
-        <div className="font-medium text-slate-300">Academic Prototype</div>
-        <div>Dataset: 5,530 raw → 5,500 cleaned records (synthetic, seed=42)</div>
+        <div className="font-medium text-slate-300">Synthetic Dataset (1 Lakh)</div>
+        <div>100,500 raw → 100,000 cleaned records (seed=42)</div>
       </div>
     </div>
   );
@@ -104,7 +104,7 @@ export function Layout({ activeSection, onSelectSection, children }: Props) {
             </div>
           </div>
           <span className="hidden sm:inline-flex items-center rounded-md border border-blue-500/30 bg-blue-500/10 px-2.5 py-1 text-[11px] font-mono text-blue-300">
-            Synthetic Prototype · 5,500 Cleaned Records
+            Synthetic Dataset · 100,000 Cleaned Records
           </span>
         </header>
 

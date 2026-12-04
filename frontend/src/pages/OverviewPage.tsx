@@ -15,6 +15,12 @@ import { PrototypeBanner } from '../components/RiskBadge';
 interface OverviewResponse {
   project_title: string;
   data_disclosure: string;
+  dataset_counts: {
+    raw_records: number;
+    cleaned_records: number;
+    duplicates_removed: number;
+    unrated_orders_preserved_nan: number;
+  };
   kpis: {
     total_raw_orders: number;
     total_cleaned_orders: number;
@@ -70,7 +76,7 @@ export function OverviewPage() {
     {
       label: 'Total Orders (Cleaned)',
       value: k.total_cleaned_orders.toLocaleString(),
-      sub: `From ${k.total_raw_orders.toLocaleString()} raw records (30 duplicates removed)`,
+      sub: `From ${k.total_raw_orders.toLocaleString()} raw records (${data.dataset_counts.duplicates_removed.toLocaleString()} duplicates removed)`,
       icon: Package,
       color: 'text-blue-400',
     },
@@ -91,21 +97,21 @@ export function OverviewPage() {
     {
       label: '90% Conformal Coverage',
       value: `${k.conformal_coverage_pct}%`,
-      sub: `Margin ±${k.conformal_margin_min} min on ${data.splits.regression_test} test orders`,
+      sub: `Margin ±${k.conformal_margin_min} min on ${data.splits.regression_test.toLocaleString()} test orders`,
       icon: ShieldCheck,
       color: 'text-cyan-400',
     },
     {
       label: 'Customer Dissatisfaction',
       value: `${k.dissatisfaction_rate_pct}%`,
-      sub: `${k.dissatisfied_count} Not Satisfied / ${k.satisfied_count} Satisfied (<4★)`,
+      sub: `${k.dissatisfied_count.toLocaleString()} Not Satisfied / ${k.satisfied_count.toLocaleString()} Satisfied (<4★)`,
       icon: AlertTriangle,
       color: 'text-amber-400',
     },
     {
       label: 'Mean Customer Rating',
       value: `${k.mean_customer_rating} / 5.0`,
-      sub: `Avg Prep: ${k.avg_prep_min}m · 661 unrated preserved as NaN`,
+      sub: `Avg Prep: ${k.avg_prep_min}m · ${data.dataset_counts.unrated_orders_preserved_nan.toLocaleString()} unrated preserved as NaN`,
       icon: Star,
       color: 'text-yellow-400',
     },

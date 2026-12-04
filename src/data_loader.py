@@ -14,8 +14,8 @@ DATA_DIR = BASE_DIR / "data"
 OUTPUTS_DIR = BASE_DIR / "outputs"
 CHARTS_DIR = OUTPUTS_DIR / "charts"
 
-RAW_DATA_PATH = DATA_DIR / "food_delivery_prototype_raw.csv"
-CLEANED_DATA_PATH = DATA_DIR / "food_delivery_prototype_cleaned.csv"
+RAW_DATA_PATH = DATA_DIR / "food_delivery_100k_raw.csv"
+CLEANED_DATA_PATH = DATA_DIR / "food_delivery_100k_cleaned.csv"
 MODEL_METRICS_PATH = OUTPUTS_DIR / "model_metrics.txt"
 ANALYSIS_REPORT_PATH = OUTPUTS_DIR / "analysis_report.txt"
 FEATURE_IMPORTANCE_PATH = OUTPUTS_DIR / "feature_importance.csv"
@@ -235,8 +235,9 @@ def generate_prototype_dataset(
         "satisfaction": satisfaction,
     })
 
-    # d) Duplicate records: duplicate 30 random rows to test deduplication pipeline
-    dup_indices = np.random.choice(n_samples, size=min(30, n_samples), replace=False)
+    # d) Duplicate records: inject duplicates (~0.5%, e.g., 500 on 100k rows) to test deduplication pipeline
+    n_dups = 500 if n_samples >= 50000 else min(30, n_samples)
+    dup_indices = np.random.choice(n_samples, size=n_dups, replace=False)
     dup_rows = df.iloc[dup_indices].copy()
     df = pd.concat([df, dup_rows], ignore_index=True)
 
@@ -249,22 +250,22 @@ def generate_prototype_dataset(
 
 def load_raw_data() -> pd.DataFrame:
     """
-    Load the raw prototype dataset.
-    If the file does not exist or has an incomplete fixture size, automatically regenerate it (5,500 records).
+    Load the raw synthetic dataset (100,500 raw records -> 100,000 cleaned).
+    If the file does not exist or has an incomplete fixture size, automatically generate it.
     Validates required columns and returns the DataFrame.
     """
     ensure_directories_exist()
     if not RAW_DATA_PATH.exists():
         print(f"[!] Raw dataset not found at {RAW_DATA_PATH}.")
-        print("[*] Generating reproducible prototype dataset (5,500 records, seed=42)...")
-        df = generate_prototype_dataset(n_samples=5500, random_seed=42, output_path=RAW_DATA_PATH)
-        print(f"[+] Prototype dataset successfully generated and saved to: {RAW_DATA_PATH}")
+        print("[*] Generating reproducible 1-lakh synthetic dataset (100,000 base + 500 duplicates, seed=42)...")
+        df = generate_prototype_dataset(n_samples=100000, random_seed=42, output_path=RAW_DATA_PATH)
+        print(f"[+] Synthetic 100k dataset successfully generated and saved to: {RAW_DATA_PATH}")
     else:
         df = pd.read_csv(RAW_DATA_PATH)
         # Safeguard: if dataset was accidentally truncated by a test fixture, regenerate full dataset
         if len(df) < 1000:
-            print(f"[*] Restoring full canonical prototype dataset (5,500 records, seed=42)...")
-            df = generate_prototype_dataset(n_samples=5500, random_seed=42, output_path=RAW_DATA_PATH)
+            print(f"[*] Restoring full 1-lakh synthetic dataset (100,000 base + 500 duplicates, seed=42)...")
+            df = generate_prototype_dataset(n_samples=100000, random_seed=42, output_path=RAW_DATA_PATH)
 
     is_valid, missing_cols = validate_dataset(df)
     if not is_valid:

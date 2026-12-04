@@ -236,7 +236,8 @@ class DeliveryMLService:
         self.overview_cache = {
             "project_title": "Food Delivery Time Prediction and Customer Satisfaction Risk Intelligence",
             "data_disclosure": (
-                "Synthetic academic prototype dataset (5,530 raw records -> 5,500 cleaned records, seed=42). "
+                f"Reproducible synthetic academic dataset ({self.cleaning_summary['raw_records']:,} raw records -> "
+                f"{self.cleaning_summary['cleaned_records']:,} cleaned records, seed=42). "
                 "All metrics below are computed from actual splits of this dataset."
             ),
             "dataset_counts": self.cleaning_summary,

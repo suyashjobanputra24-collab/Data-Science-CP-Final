@@ -74,7 +74,7 @@ export function DataAnalysisPage() {
 
   return (
     <div className="space-y-6">
-      <PrototypeBanner message="Exploratory Data Analysis & Preprocessing Audit computed directly from food_delivery_prototype_raw.csv and food_delivery_prototype_cleaned.csv." />
+      <PrototypeBanner message={`Exploratory Data Analysis & Preprocessing Audit computed directly from food_delivery_100k_raw.csv (${cs.raw_records.toLocaleString()} raw) and food_delivery_100k_cleaned.csv (${cs.cleaned_records.toLocaleString()} cleaned).`} />
 
       {/* Dataset Overview Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">

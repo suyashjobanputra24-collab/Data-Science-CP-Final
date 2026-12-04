@@ -14,9 +14,10 @@ OUTPUTS_DIR = BASE_DIR / "outputs"
 CHARTS_DIR = OUTPUTS_DIR / "charts"
 DOCS_DIR = BASE_DIR / "docs"
 
-# Data Files
-RAW_DATA_PATH = DATA_DIR / "food_delivery_prototype_raw.csv"
-CLEANED_DATA_PATH = DATA_DIR / "food_delivery_prototype_cleaned.csv"
+# Data Files (100,000-record synthetic dataset; original 5,500-row prototype preserved separately)
+DEFAULT_SYNTHETIC_ROWS: int = 100000
+RAW_DATA_PATH = DATA_DIR / "food_delivery_100k_raw.csv"
+CLEANED_DATA_PATH = DATA_DIR / "food_delivery_100k_cleaned.csv"
 
 # Output Deliverables
 MODEL_METRICS_PATH = OUTPUTS_DIR / "model_metrics.txt"
