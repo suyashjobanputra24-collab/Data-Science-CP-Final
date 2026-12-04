@@ -16,6 +16,7 @@ A Third-Year Computer Engineering Data Science Course Project implementing end-t
 ## Quick Start on Windows
 
 ### 1. Run the Web Dashboard
+*(If cloning fresh from GitHub, install dependencies and build the frontend once: `pip install -r requirements.txt` and `cd frontend; npm install; npm run build; cd ..`)*
 ```powershell
 .\.venv\Scripts\python.exe run_foodops.py
 ```
